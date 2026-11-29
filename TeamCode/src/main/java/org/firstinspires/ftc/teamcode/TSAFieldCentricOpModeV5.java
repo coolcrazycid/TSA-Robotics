@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.config.Config;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -10,27 +13,31 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
+@Config
 @TeleOp
 public class TSAFieldCentricOpModeV5 extends LinearOpMode {
 
     // ===== ARM TUNING =====
-    private static final double ARM_MAX_POWER        = 0.65;
-    private static final double JOINT_MAX_POWER      = -0.4;
-    private static final double SECOND_ARM_MAX_POWER = 0.4;
+    public static double ARM_MAX_POWER        = 0.65;
+    public static double JOINT_MAX_POWER      = -0.4;
+    public static double SECOND_ARM_MAX_POWER = 0.4;
 
     // ===== DRIVE TUNING =====
-    private static final double DRIVE_SPEED = 0.5;
+    public static double DRIVE_SPEED = 0.5;
 
     // ===== CLAW TUNING =====
-    private static final double CLAW_OPEN  = 0.52;
-    private static final double CLAW_CLOSE = 0.64;
+    public static double CLAW_OPEN  = 0.52;
+    public static double CLAW_CLOSE = 0.64;
 
     // ===== RING CLAW TUNING =====
-    private static final double RING_CLAW_OPEN  = 0.52;
-    private static final double RING_CLAW_CLOSE = 0.58;
+    public static double RING_CLAW_OPEN  = 0.52;
+    public static double RING_CLAW_CLOSE = 0.58;
 
     @Override
     public void runOpMode() throws InterruptedException {
+
+        // Send telemetry to both the Driver Station and FTC Dashboard
+        telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
 
         // ===== DRIVETRAIN =====
         DcMotor frontLeftMotor  = hardwareMap.dcMotor.get("frontLeftMotor");
